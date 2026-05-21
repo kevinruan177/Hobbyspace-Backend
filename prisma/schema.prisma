@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  email     String  @unique
+  name      String
+  password  String
+  interests String[]  @default([])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  topics   Topic[]
+  comments Comment[]
+  likes    Like[]
+  interests_details UserInterest[]
+
+  @@map("users")
+}
+
+model Topic {
+  id          Int     @id @default(autoincrement())
+  title       String
+  description String
+  category    String
+  userId      Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments Comment[]
+  likes    Like[]
+
+  @@index([userId])
+  @@map("topics")
+}
+
+model Comment {
+  id        Int     @id @default(autoincrement())
+  content   String
+  topicId   Int
+  userId    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  topic User @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user  User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([topicId])
+  @@index([userId])
+  @@map("comments")
+}
+
+model Like {
+  id        Int     @id @default(autoincrement())
+  topicId   Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([topicId, userId])
+  @@index([userId])
+  @@map("likes")
+}
+
+model UserInterest {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  interest  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, interest])
+  @@map("user_interests")
+}

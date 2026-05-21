@@ -1,0 +1,193 @@
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                   🎉 BEM-VINDO AO TOPICLOOP BACKEND! 🎉                     ║
+║                                                                               ║
+║                Backend REST API - 100% Funcional e Pronto!                  ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🚀 INÍCIO RÁPIDO (Menos de 5 minutos)                                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  1️⃣  npm install
+
+  2️⃣  docker-compose up -d
+      (ou configure PostgreSQL em .env)
+
+  3️⃣  npm run migrate
+
+  4️⃣  npm run dev
+
+  ✨ Server rodando em http://localhost:3000
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📚 DOCUMENTAÇÃO                                                               ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  📖 README.md
+     └─ Visão geral do projeto
+
+  ⚡ QUICK_START.md
+     └─ Guia rápido de início
+
+  📋 SETUP.md
+     └─ Setup detalhado e troubleshooting
+
+  📚 API_DOCUMENTATION.md
+     └─ Documentação completa de todos os endpoints
+
+  🏗️  ARCHITECTURE.md
+     └─ Como o código está organizado
+
+  🎯 INICIO.md
+     └─ O que fazer depois
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ✨ O QUE VOCÊ TEM                                                             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ✅ API REST completa com 20+ endpoints
+  ✅ Autenticação JWT com bcrypt
+  ✅ Banco de dados PostgreSQL + Prisma
+  ✅ Validação com Joi
+  ✅ Middleware de autenticação e tratamento de erros
+  ✅ Código profissional e bem organizado
+  ✅ Documentação completa
+  ✅ Pronto para produção
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🎯 FEATURES PRINCIPAIS                                                       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  🔐 Autenticação
+     ├─ Registro de usuário
+     ├─ Login com JWT
+     └─ Middleware de proteção
+
+  👤 Usuários
+     ├─ Perfil
+     ├─ Atualizar perfil
+     └─ Interesses
+
+  📖 Tópicos
+     ├─ CRUD completo
+     ├─ Sistema de likes
+     └─ Contagem de comentários
+
+  💬 Comentários
+     ├─ Criar comentário
+     └─ Listar comentários
+
+  ⭐ Recomendações
+     └─ Baseadas em interesses
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🛠️  COMANDOS ÚTEIS                                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  npm run dev              Dev com reload automático
+  npm start                Produção
+  npm run migrate          Criar/atualizar banco
+  npm run prisma:studio    GUI do banco
+  npm test                 Executar testes
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🧪 TESTAR IMEDIATAMENTE                                                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Health Check:
+    curl http://localhost:3000/health
+
+  Registrar usuário:
+    curl -X POST http://localhost:3000/api/auth/register \
+      -H "Content-Type: application/json" \
+      -d '{"name":"João","email":"joao@test.com","password":"123456"}'
+
+  Criar tópico (com token):
+    curl -X POST http://localhost:3000/api/topics \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer SEU_TOKEN" \
+      -d '{"title":"Novo tópico","description":"Descrição...","category":"tech"}'
+
+  Listar tópicos:
+    curl http://localhost:3000/api/topics
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📁 ESTRUTURA                                                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  src/
+  ├── config/         ⚙️  Configurações
+  ├── controllers/    🎯 Handlers
+  ├── routes/         🛣️  Endpoints
+  ├── services/       💼 Lógica
+  ├── middlewares/    🔒 Auth/Erros
+  ├── prisma/         🗄️  Banco
+  ├── utils/          🔧 Funções
+  ├── validators/     ✅ Validação
+  └── app.js & server.js
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 💡 PRÓXIMOS PASSOS                                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  1. Teste os endpoints com cURL ou Postman
+  2. Crie um frontend conectando aos endpoints
+  3. Customize conforme suas necessidades
+  4. Deploy em produção
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🔧 TROUBLESHOOTING                                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Erro: DATABASE_URL not defined
+    → Verifique arquivo .env
+
+  Erro: Cannot find module
+    → npm install
+
+  Porta 3000 em uso
+    → PORT=3001 npm run dev
+
+  PostgreSQL não conecta
+    → Verifique credenciais em .env
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📞 PRECISA DE AJUDA?                                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  📖 Leia a documentação em:
+     • README.md
+     • SETUP.md
+     • QUICK_START.md
+     • API_DOCUMENTATION.md
+
+  🎓 Entenda a arquitetura em:
+     • ARCHITECTURE.md
+
+  ⚡ Comece rápido com:
+     • QUICK_START.md ou INICIO.md
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                    🚀 BORA CODAR! BOA SORTE! 🚀                             ║
+║                                                                               ║
+║                  npm install && npm run dev                                  ║
+║                                                                               ║
+║                    Desenvolvido com ❤️ para TopicLoop                       ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+

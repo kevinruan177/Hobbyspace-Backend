@@ -1,0 +1,191 @@
+{
+  "projectName": "TopicLoop Backend",
+  "version": "1.0.0",
+  "description": "Backend API REST para a plataforma social TopicLoop",
+  "type": "backend",
+  "technologies": {
+    "runtime": "Node.js 18+",
+    "framework": "Express.js",
+    "database": "PostgreSQL",
+    "orm": "Prisma",
+    "authentication": "JWT",
+    "passwordHashing": "bcrypt",
+    "validation": "Joi",
+    "cors": "cors",
+    "environment": "dotenv"
+  },
+  "features": {
+    "authentication": {
+      "register": "POST /api/auth/register",
+      "login": "POST /api/auth/login",
+      "tokenExpiry": "7 days",
+      "algorithm": "HS256"
+    },
+    "users": {
+      "getProfile": "GET /api/users/profile",
+      "updateProfile": "PUT /api/users/profile",
+      "getUserById": "GET /api/users/:id"
+    },
+    "topics": {
+      "create": "POST /api/topics",
+      "list": "GET /api/topics",
+      "getById": "GET /api/topics/:id",
+      "update": "PUT /api/topics/:id",
+      "delete": "DELETE /api/topics/:id",
+      "like": "POST /api/topics/:id/like",
+      "unlike": "DELETE /api/topics/:id/like"
+    },
+    "comments": {
+      "create": "POST /api/topics/:id/comments",
+      "list": "GET /api/topics/:id/comments"
+    },
+    "recommendations": {
+      "getRecommendations": "GET /api/recommendations"
+    }
+  },
+  "entities": {
+    "User": {
+      "fields": ["id", "name", "email", "password", "interests", "createdAt", "updatedAt"],
+      "relationships": ["Topics", "Comments", "Likes"]
+    },
+    "Topic": {
+      "fields": ["id", "title", "description", "category", "userId", "createdAt", "updatedAt"],
+      "relationships": ["User", "Comments", "Likes"]
+    },
+    "Comment": {
+      "fields": ["id", "content", "topicId", "userId", "createdAt", "updatedAt"],
+      "relationships": ["User", "Topic"]
+    },
+    "Like": {
+      "fields": ["id", "topicId", "userId", "createdAt"],
+      "relationships": ["User", "Topic"]
+    },
+    "UserInterest": {
+      "fields": ["id", "userId", "interest", "createdAt"],
+      "relationships": ["User"]
+    }
+  },
+  "directoryStructure": {
+    "src": {
+      "config": "Configurações e variáveis de ambiente",
+      "controllers": "Handlers de requisições HTTP",
+      "routes": "Definição de rotas da API",
+      "services": "Lógica de negócio",
+      "middlewares": "Middleware de autenticação, validação e erros",
+      "prisma": "Cliente Prisma para banco de dados",
+      "utils": "Funções utilitárias (JWT, password, errors, constants)",
+      "validators": "Schemas de validação com Joi",
+      "__tests__": "Arquivos de teste",
+      "app.js": "Configuração da aplicação Express",
+      "server.js": "Entry point do servidor"
+    },
+    "prisma": {
+      "schema.prisma": "Schema do banco de dados",
+      "migrations": "Histórico de migrations (criado automaticamente)"
+    }
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "migrate": "prisma migrate dev",
+    "migrate:prod": "prisma migrate deploy",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "prisma studio",
+    "lint": "eslint src/",
+    "test": "jest --detectOpenHandles"
+  },
+  "environment": {
+    "PORT": "3000",
+    "NODE_ENV": "development",
+    "DATABASE_URL": "postgresql://user:password@localhost:5432/topicloop",
+    "JWT_SECRET": "your_secret_key_here"
+  },
+  "dependencies": {
+    "@prisma/client": "5.7.1",
+    "bcrypt": "5.1.1",
+    "cors": "2.8.5",
+    "dotenv": "16.3.1",
+    "express": "4.18.2",
+    "jsonwebtoken": "9.1.0",
+    "joi": "17.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.10.6",
+    "nodemon": "3.0.2",
+    "prisma": "5.7.1"
+  },
+  "documentation": {
+    "README.md": "Visão geral do projeto",
+    "SETUP.md": "Guia completo de setup",
+    "QUICK_START.md": "Início rápido",
+    "API_DOCUMENTATION.md": "Documentação de todos os endpoints",
+    "ARCHITECTURE.md": "Descrição da arquitetura",
+    "INICIO.md": "Próximos passos"
+  },
+  "httpStatusCodes": {
+    "200": "OK - Operação bem-sucedida",
+    "201": "Created - Recurso criado",
+    "400": "Bad Request - Dados inválidos",
+    "401": "Unauthorized - Sem autenticação",
+    "403": "Forbidden - Sem permissão",
+    "404": "Not Found - Recurso não encontrado",
+    "409": "Conflict - Conflito (email duplicado)",
+    "500": "Internal Server Error"
+  },
+  "responseFormat": {
+    "success": {
+      "success": true,
+      "statusCode": 200,
+      "message": "Descrição da operação",
+      "data": {}
+    },
+    "error": {
+      "success": false,
+      "statusCode": 400,
+      "message": "Descrição do erro",
+      "details": [
+        {
+          "field": "email",
+          "message": "Mensagem de erro"
+        }
+      ]
+    }
+  },
+  "security": [
+    "Senhas hasheadas com bcrypt (10 rounds)",
+    "JWT com expiração de 7 dias",
+    "Middleware de autenticação em rotas protegidas",
+    "CORS configurado",
+    "Validação de entrada com Joi",
+    "Tratamento global de erros",
+    "Status HTTP corretos"
+  ],
+  "deployment": {
+    "platforms": ["Heroku", "Railway", "Render", "AWS", "DigitalOcean"],
+    "requirements": [
+      "Node.js 18+",
+      "PostgreSQL",
+      "npm/yarn"
+    ],
+    "steps": [
+      "Configurar variáveis de ambiente",
+      "Executar npm install",
+      "Executar npm run migrate:prod",
+      "Executar npm start"
+    ]
+  },
+  "futureEnhancements": [
+    "WebSockets para notificações em tempo real",
+    "Redis para caching",
+    "Rate limiting",
+    "Upload de imagens",
+    "OAuth (Google, GitHub)",
+    "Follow de usuários",
+    "Trending topics",
+    "Search avançado",
+    "GraphQL"
+  ],
+  "createdAt": "2024-01-15",
+  "author": "TopicLoop Team",
+  "license": "MIT"
+}
